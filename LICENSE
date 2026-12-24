@@ -1,0 +1,57 @@
+Ciferník 24
+Copyright (c) 2026 Stanislav Kaska
+
+Vlastní části projektu (ciferník ve Watch Face Format v2 ve složce watchface/,
+doprovodná aplikace 24h Graf počasí ve složce weather-provider/, prezentační web
+a simulátor ve složce docs/ i instalační skripty) jsou zveřejněny pod licencí
+Creative Commons Uveďte původ-Neužívejte komerčně-Nezpracovávejte 4.0 Mezinárodní
+(CC BY-NC-ND 4.0).
+
+Smíte: projekt si stáhnout, používat ho a sdílet jeho nezměněné kopie, pokud uvedete
+autora a odkaz na zdroj.
+Nesmíte: projekt prodávat ani jinak užívat komerčně a nesmíte šířit jeho upravené verze.
+
+Shrnutí:     https://creativecommons.org/licenses/by-nc-nd/4.0/deed.cs
+Plné znění:  https://creativecommons.org/licenses/by-nc-nd/4.0/legalcode.cs
+
+Licence CC BY-NC-ND 4.0 se nevztahuje na tyto součásti třetích stran:
+
+- Knihovny AndroidX (androidx.core, androidx.wear.watchface) a Kotlin
+  (kotlin-stdlib, kotlinx-coroutines-android), které jsou použité ve zdrojovém kódu
+  modulu weather-provider a zkompilované uvnitř balíčku hotove-apk/1-pocasi-graf.apk,
+  se řídí licencí Apache License 2.0. Plné znění je přiloženo v LICENSES/Apache-2.0.txt.
+- Data předpovědi počasí poskytuje služba Open-Meteo (https://open-meteo.com/)
+  pod licencí Creative Commons Attribution 4.0 International (CC BY 4.0);
+  bezplatné API je určeno pouze pro nekomerční použití.
+- Webová písma DM Sans, Source Serif 4 a JetBrains Mono načítaná v docs/ z Google Fonts
+  se řídí licencí SIL Open Font License 1.1.
+
+Samsung, Galaxy Watch, Galaxy Wearable, Google, Android, Wear OS a Open-Meteo jsou
+ochranné známky a služby příslušných vlastníků. Ciferník 24 je neoficiální projekt
+a není se společnostmi Samsung ani Google nijak spojen, není jimi schválen ani podporován.
+
+------------------------------------------------------------------------------
+
+Ciferník 24
+Copyright (c) 2026 Stanislav Kaska
+
+Original parts of this project (the Watch Face Format v2 watch face in watchface/,
+the companion app in weather-provider/, the presentation website and simulator in docs/,
+and helper scripts) are licensed under Creative Commons Attribution-NonCommercial-
+NoDerivatives 4.0 International (CC BY-NC-ND 4.0):
+https://creativecommons.org/licenses/by-nc-nd/4.0/
+
+Third-party components excluded from CC BY-NC-ND 4.0:
+
+- AndroidX (androidx.core, androidx.wear.watchface) and Kotlin libraries
+  (kotlin-stdlib, kotlinx-coroutines-android), referenced by weather-provider and
+  bundled in compiled form inside hotove-apk/1-pocasi-graf.apk, are licensed under
+  the Apache License 2.0 (see LICENSES/Apache-2.0.txt).
+- Weather forecast data is provided by Open-Meteo (https://open-meteo.com/) under
+  CC BY 4.0 (free API is for non-commercial use only).
+- Web fonts DM Sans, Source Serif 4, and JetBrains Mono loaded from Google Fonts
+  in docs/ are licensed under the SIL Open Font License 1.1.
+
+Samsung, Galaxy Watch, Galaxy Wearable, Google, Android, Wear OS, and Open-Meteo are
+trademarks or services of their respective owners. Ciferník 24 is an unofficial project
+and is not affiliated with, endorsed by, or supported by Samsung or Google.

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">24h Graf počasí</string>
+    <string name="comp_graph_label">24h Graf počasí</string>
+    <string name="comp_rim_weather_label">Počasí (Dnes/Pocit/Zítra)</string>
+    <string name="comp_astro_label">Slunce (východ/západ)</string>
+</resources>

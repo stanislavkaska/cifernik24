@@ -1,0 +1,536 @@
+/* Ciferník 24 — prezentační web ve stylu projektů na zkusmo.cz (čistě černobílé AMOLED téma) */
+:root {
+  --bg-deep: #050507;
+  --bg-surface: #0b0c0f;
+  --bg-card: #101216;
+  --bg-card-hover: #171a20;
+  --border: rgba(255, 255, 255, 0.24);
+  --border-soft: rgba(255, 255, 255, 0.11);
+
+  --accent: #ffffff;
+  --accent-light: #ffffff;
+  --accent-dim: #a1a1aa;
+  --accent-glow: rgba(255, 255, 255, 0.15);
+
+  --text-main: #fafafa;
+  --text-dim: #a1a1aa;
+  --text-muted: #71717a;
+
+  --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', Consolas, monospace;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+section[id] { scroll-margin-top: 84px; }
+
+body {
+  background: var(--bg-deep);
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: var(--text-main); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.nowrap { white-space: nowrap; }
+
+code, pre { font-family: var(--font-mono); font-size: 0.92em; }
+code {
+  background: #14161b;
+  border: 1px solid var(--border-soft);
+  border-radius: 6px;
+  padding: 0.1em 0.4em;
+  color: #ffffff;
+}
+pre {
+  background: #08090c;
+  border: 1px solid var(--border-soft);
+  border-radius: 12px;
+  padding: 1rem 1.15rem;
+  overflow-x: hidden;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: var(--text-dim);
+  font-size: 0.86rem;
+  line-height: 1.55;
+}
+pre code { background: none; border: 0; padding: 0; color: inherit; }
+
+/* Monochromatická syntaxe bloků kódu (docs/highlight.js) */
+.tok-com { color: #686b73; font-style: italic; }
+.tok-str { color: #e4e4e7; }
+.tok-par { color: #d4d4d8; }
+.tok-cmd { color: #ffffff; font-weight: 600; }
+.tok-num { color: #e4e4e7; }
+.tok-pun { color: #71717a; }
+
+.container { width: min(1120px, calc(100% - 2rem)); margin: 0 auto; }
+img, canvas { max-width: 100%; height: auto; }
+.hero-grid > *, .sim-grid > *, .grid-2 > *, .grid-3 > *, .step-row > *, .gallery > *, .dl-grid > * { min-width: 0; }
+
+/* ─── Jemná bílá záře v pozadí ────────────────────────────────────────────── */
+.bg-glow { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.glow-orb { position: absolute; border-radius: 50%; filter: blur(125px); opacity: 0.22; }
+.glow-1 { width: 620px; height: 620px; top: -240px; right: -160px; background: radial-gradient(circle, rgba(255, 255, 255, 0.42) 0%, transparent 70%); }
+.glow-2 { width: 520px; height: 520px; bottom: 8%; left: -200px; background: radial-gradient(circle, rgba(255, 255, 255, 0.24) 0%, transparent 70%); }
+
+/* ─── Hlavička ───────────────────────────────────────────────────────────── */
+.site-header {
+  position: sticky; top: 0; z-index: 50;
+  background: rgba(5, 5, 7, 0.82);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border-soft);
+}
+.header-inner { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 1rem; }
+.brand { display: flex; align-items: center; gap: 0.65rem; font-weight: 700; font-size: 1.05rem; color: var(--text-main); white-space: nowrap; flex-shrink: 0; }
+.brand:hover { text-decoration: none; }
+.brand-icon {
+  flex: none;
+  width: 34px; height: 34px; border-radius: 9px;
+  background: #08090c;
+  border: 1.5px solid rgba(255, 255, 255, 0.72);
+  display: grid; place-items: center;
+  box-shadow: 0 0 18px var(--accent-glow);
+}
+.brand-name { white-space: nowrap; }
+.brand-ver {
+  flex: none;
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--text-main);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--border-soft);
+  padding: 0.14rem 0.5rem;
+  border-radius: 999px;
+}
+.site-header nav { display: flex; gap: 1.4rem; flex-wrap: wrap; }
+.site-header nav a { color: var(--text-dim); font-size: 0.92rem; font-weight: 500; }
+.site-header nav a:hover { color: var(--text-main); text-decoration: none; }
+.gh-link {
+  display: inline-flex; align-items: center; gap: 0.45rem;
+  border: 1px solid var(--border); border-radius: 999px;
+  padding: 0.4rem 0.9rem; font-size: 0.88rem; color: var(--text-main) !important;
+}
+.gh-link:hover { background: var(--bg-card); text-decoration: none; }
+
+/* Tlačítko menu pro mobilní telefony */
+.menu-btn {
+  display: none; flex-direction: column; justify-content: center; gap: 5px;
+  width: 42px; height: 42px; padding: 0 10px; flex: none;
+  background: none; border: 1px solid var(--border); border-radius: 10px; cursor: pointer;
+}
+.menu-btn span { display: block; height: 2px; border-radius: 1px; background: var(--text-main); transition: transform 0.2s ease, opacity 0.2s ease; }
+.menu-open .menu-btn span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.menu-open .menu-btn span:nth-child(2) { opacity: 0; }
+.menu-open .menu-btn span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* ─── Hero ───────────────────────────────────────────────────────────────── */
+.hero { padding: 4.5rem 0 3.2rem; }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr); gap: 3rem; align-items: center; }
+.eyebrow {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase;
+  color: #ffffff; border: 1px solid var(--border); border-radius: 999px;
+  padding: 0.3rem 0.85rem; margin-bottom: 1.2rem; background: rgba(255, 255, 255, 0.05);
+}
+.eyebrow::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #ffffff; box-shadow: 0 0 10px rgba(255, 255, 255, 0.8); }
+h1 {
+  font-family: var(--font-serif); font-weight: 600; font-size: clamp(2.2rem, 4.6vw, 3.5rem);
+  line-height: 1.12; letter-spacing: -0.01em; margin-bottom: 1.2rem;
+  color: #dcdce2;
+}
+/* Zvýrazněný text: čistě bílý s bílou září okolo */
+h1 em {
+  font-style: normal;
+  color: #ffffff;
+  text-shadow:
+    0 0 14px rgba(255, 255, 255, 0.62),
+    0 0 34px rgba(255, 255, 255, 0.34);
+}
+.lead { font-size: 1.1rem; color: var(--text-dim); max-width: 36rem; margin-bottom: 1.8rem; }
+.lead strong { color: #ffffff; }
+.cta-row { display: flex; gap: 0.8rem; flex-wrap: wrap; }
+.btn {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 0.75rem 1.3rem; border-radius: 12px; font-weight: 600; font-size: 0.95rem;
+  border: 1px solid var(--border); color: var(--text-main); background: var(--bg-card);
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+}
+.btn:hover { text-decoration: none; transform: translateY(-1px); background: var(--bg-card-hover); border-color: rgba(255, 255, 255, 0.45); }
+.btn-primary {
+  background: #ffffff;
+  color: #050507;
+  border-color: #ffffff;
+  font-weight: 700;
+  box-shadow: 0 8px 28px rgba(255, 255, 255, 0.16);
+}
+.btn-primary:hover { background: #e4e4e7; border-color: #e4e4e7; color: #050507; }
+
+.hero-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.2rem; margin-top: 2rem; max-width: 36rem; }
+.fact strong {
+  display: block;
+  font-size: 1.48rem;
+  font-family: var(--font-serif);
+  color: #ffffff;
+  text-shadow:
+    0 0 12px rgba(255, 255, 255, 0.52),
+    0 0 26px rgba(255, 255, 255, 0.24);
+}
+.fact span { font-size: 0.85rem; color: var(--text-muted); }
+
+/* Pouzdro kulatých hodinek (Hero i Simulátor) */
+.watch-stage { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 1rem; }
+.watch-bezel {
+  position: relative;
+  width: min(410px, 100%);
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  padding: 16px;
+  background: radial-gradient(circle at 30% 25%, #2c2f36, #121318 55%, #07080b 100%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow:
+    0 30px 80px rgba(0, 0, 0, 0.78),
+    0 0 70px var(--accent-glow),
+    inset 0 2px 3px rgba(255, 255, 255, 0.16),
+    inset 0 -3px 8px rgba(0, 0, 0, 0.85);
+}
+.watch-bezel.sim-bezel {
+  width: min(450px, 100%);
+  padding: 18px;
+}
+/* Boční tlačítka Galaxy Watch přesně na obvodu kruhu (2. a 4. hodina) */
+.watch-bezel::before,
+.watch-bezel::after {
+  content: "";
+  position: absolute;
+  left: 94.1%;
+  z-index: -1;
+  width: 16px;
+  height: 44px;
+  border-radius: 5px;
+  background: linear-gradient(180deg, #3c404a, #1d2028 55%, #111318);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.65);
+}
+.watch-bezel::before {
+  top: 26.5%;
+  transform: translate(-50%, -50%) rotate(-28deg) translateX(2px);
+}
+.watch-bezel::after {
+  top: 73.5%;
+  transform: translate(-50%, -50%) rotate(28deg) translateX(2px);
+}
+
+.watch-screen {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #000;
+  box-shadow: inset 0 0 0 2px #000;
+}
+.watch-screen a { display: block; width: 100%; height: 100%; cursor: zoom-in; }
+.watch-screen img,
+.watch-screen canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: #000;
+}
+
+.hero-switcher {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.45rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border-soft);
+  padding: 0.35rem;
+  border-radius: 999px;
+}
+.hero-swatch {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--text-dim);
+  font-family: var(--font-sans);
+  font-size: 0.84rem;
+  font-weight: 600;
+  padding: 0.35rem 0.8rem;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+.hero-swatch:hover { color: var(--text-main); }
+.hero-swatch.active {
+  background: #ffffff;
+  border-color: #ffffff;
+  color: #050507;
+}
+.hero-swatch i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.hero-swatch.active i { box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.35); }
+.device-caption { text-align: center; color: var(--text-muted); font-size: 0.85rem; }
+
+/* ─── Obecné sekce ────────────────────────────────────────────────────────── */
+section { padding: 4.5rem 0; }
+.section-head { max-width: 44rem; margin-bottom: 2.4rem; }
+.section-head .kicker {
+  display: inline-block;
+  color: #ffffff;
+  text-shadow: 0 0 14px rgba(255, 255, 255, 0.52);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  margin-bottom: 0.45rem;
+}
+h2 { font-family: var(--font-serif); font-weight: 600; font-size: clamp(1.7rem, 3vw, 2.4rem); line-height: 1.15; margin-bottom: 0.8rem; color: #ffffff; }
+h3 { font-size: 1.06rem; font-weight: 600; margin-bottom: 0.4rem; color: #ffffff; }
+.section-head p { color: var(--text-dim); font-size: 1.02rem; }
+.alt { background: linear-gradient(180deg, transparent, rgba(16, 17, 22, 0.9) 12%, rgba(16, 17, 22, 0.9) 88%, transparent); }
+
+.card {
+  background: var(--bg-card); border: 1px solid var(--border-soft); border-radius: 16px; padding: 1.35rem 1.45rem;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+.card:hover { border-color: var(--border); }
+.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.1rem; }
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem; }
+.card p { color: var(--text-dim); font-size: 0.95rem; }
+.card-head {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+.card-head h3 { margin-bottom: 0; line-height: 1.25; }
+.card .icon {
+  flex: none;
+  width: 40px; height: 40px; border-radius: 10px;
+  background: rgba(255, 255, 255, 0.06); border: 1px solid var(--border-soft);
+  display: grid; place-items: center;
+  color: #ffffff; font-size: 1.15rem;
+}
+
+/* ─── Interaktivní simulátor ──────────────────────────────────────────────── */
+.sim-grid { display: grid; grid-template-columns: minmax(0, 460px) minmax(0, 1fr); gap: 2.6rem; align-items: start; }
+.sim-panel { display: flex; flex-direction: column; gap: 1.15rem; }
+.sim-group {
+  background: var(--bg-card);
+  border: 1px solid var(--border-soft);
+  border-radius: 14px;
+  padding: 1rem 1.15rem;
+}
+.sim-group-title {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #ffffff;
+  margin-bottom: 0.65rem;
+}
+.theme-pills { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.sim-pill {
+  display: inline-flex; align-items: center; gap: 0.45rem;
+  background: #08090c; color: var(--text-dim);
+  border: 1px solid var(--border-soft); border-radius: 10px;
+  padding: 0.45rem 0.78rem;
+  font-family: var(--font-sans); font-size: 0.86rem; font-weight: 600;
+  cursor: pointer; transition: all 0.15s ease;
+}
+.sim-pill:hover { color: var(--text-main); border-color: var(--border); background: var(--bg-card-hover); }
+.sim-pill.active { color: #050507; border-color: #ffffff; background: #ffffff; }
+.sim-pill i { width: 11px; height: 11px; border-radius: 50%; display: inline-block; flex: none; }
+.sim-pill.active i { box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.35); }
+
+.sim-options { display: flex; flex-direction: column; gap: 0.55rem; }
+.sim-options label { display: flex; align-items: center; gap: 0.6rem; color: var(--text-dim); font-size: 0.92rem; cursor: pointer; }
+.sim-options input[type="checkbox"] { accent-color: #ffffff; width: 16px; height: 16px; cursor: pointer; }
+
+.sim-sliders { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.9rem; margin-top: 0.7rem; }
+.sim-slider label { display: flex; justify-content: space-between; font-size: 0.84rem; color: var(--text-dim); margin-bottom: 0.3rem; }
+.sim-slider label b { font-family: var(--font-mono); color: var(--text-main); }
+.sim-slider input[type="range"] { width: 100%; accent-color: #ffffff; cursor: pointer; }
+
+.sim-tips { color: var(--text-dim); font-size: 0.92rem; padding-left: 1.1rem; }
+.sim-tips li { margin-bottom: 0.3rem; }
+.sim-tips b { color: var(--text-main); font-weight: 600; }
+
+/* ─── Galerie snímků z hodinek ────────────────────────────────────────────── */
+.gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
+.shot {
+  background: var(--bg-card);
+  border: 1px solid var(--border-soft);
+  border-radius: 18px;
+  padding: 1.4rem 1.2rem;
+  text-align: center;
+  margin: 0;
+  transition: border-color 0.15s ease;
+}
+.shot:hover { border-color: var(--border); }
+.shot a {
+  display: block;
+  width: min(240px, 100%);
+  margin: 0 auto 1rem;
+  padding: 8px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 25%, #262930, #0d0e12 70%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.6);
+  cursor: zoom-in;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.shot a:hover { transform: translateY(-2px); box-shadow: 0 20px 44px rgba(0, 0, 0, 0.65), 0 0 28px var(--accent-glow); }
+.shot img { display: block; width: 100%; height: auto; border-radius: 50%; background: #000; }
+.shot figcaption strong { display: block; color: var(--text-main); font-size: 1rem; margin-bottom: 0.3rem; }
+.shot figcaption span { display: block; color: var(--text-dim); font-size: 0.88rem; }
+
+/* ─── Lightbox ────────────────────────────────────────────────────────────── */
+.lightbox {
+  position: fixed; inset: 0; z-index: 100; display: none; align-items: center; justify-content: center;
+  background: rgba(3, 3, 5, 0.92); backdrop-filter: blur(6px);
+}
+.lightbox.open { display: flex; }
+.lightbox figure { margin: 0; text-align: center; padding: 0 1rem; }
+.lightbox img {
+  display: block; margin: 0 auto;
+  width: min(480px, 84vw); height: auto;
+  border-radius: 50%; background: #000;
+  border: 8px solid #181a20;
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.85), 0 0 80px var(--accent-glow);
+}
+.lightbox figcaption { color: var(--text-dim); margin-top: 1.1rem; font-size: 0.96rem; max-width: 520px; }
+.lightbox figcaption small { display: block; color: var(--text-muted); font-size: 0.8rem; margin-top: 0.25rem; }
+.lb-btn {
+  position: absolute; top: 50%; transform: translateY(-50%); width: 52px; height: 52px; border-radius: 50%;
+  border: 1px solid var(--border); background: rgba(16, 18, 22, 0.92); color: var(--text-main);
+  font-size: 1.8rem; line-height: 1; cursor: pointer; display: grid; place-items: center;
+}
+.lb-btn:hover { background: var(--bg-card-hover); border-color: #ffffff; }
+.lb-prev { left: 1.2rem; }
+.lb-next { right: 1.2rem; }
+.lb-close { top: 1.2rem; right: 1.2rem; transform: none; font-size: 1.5rem; }
+
+/* ─── Tabulky ─────────────────────────────────────────────────────────────── */
+.table-wrap { overflow-x: auto; border: 1px solid var(--border-soft); border-radius: 14px; background: var(--bg-card); }
+table { width: 100%; border-collapse: collapse; font-size: 0.93rem; }
+th, td { text-align: left; padding: 0.78rem 1rem; border-bottom: 1px solid var(--border-soft); vertical-align: top; }
+th { color: #ffffff; font-weight: 600; font-size: 0.8rem; letter-spacing: 0.04em; text-transform: uppercase; background: rgba(255, 255, 255, 0.05); }
+tr:last-child td { border-bottom: 0; }
+td:first-child { color: var(--text-main); font-weight: 600; white-space: nowrap; }
+td { color: var(--text-dim); }
+.table-note { color: var(--text-muted); font-size: 0.85rem; margin-top: 0.8rem; }
+.table-gap { margin-top: 1.6rem; }
+
+/* ─── Stažení APK ─────────────────────────────────────────────────────────── */
+.dl-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-bottom: 1.6rem; }
+.dl-item {
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  padding: 1.05rem 1.25rem;
+  background: var(--bg-card); border: 1px solid var(--border-soft); border-radius: 14px;
+  color: var(--text-main);
+  transition: border-color 0.15s ease, transform 0.15s ease, background 0.15s ease;
+}
+.dl-item:hover { text-decoration: none; border-color: #ffffff; background: var(--bg-card-hover); transform: translateY(-2px); }
+.dl-item strong { display: block; font-family: var(--font-mono); font-size: 0.94rem; color: var(--text-main); margin-bottom: 0.15rem; }
+.dl-item > div span { display: block; font-size: 0.86rem; color: var(--text-dim); }
+.dl-arrow {
+  flex: none; width: 38px; height: 38px; border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(255, 255, 255, 0.08); border: 1px solid var(--border-soft);
+  color: #ffffff;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+.dl-item:hover .dl-arrow {
+  background: #ffffff;
+  border-color: #ffffff;
+  color: #050507;
+}
+
+/* ─── Návod: kroky přes celou šířku ───────────────────────────────────────── */
+.steps { display: grid; gap: 1.1rem; }
+.step-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 1.6rem; align-items: start; }
+.step-row h3 { display: flex; align-items: center; gap: 0.6rem; font-size: 1.12rem; margin-bottom: 0.6rem; }
+.step-row .num { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 8px; background: #ffffff; color: #050507; font-size: 0.9rem; font-weight: 700; flex: none; }
+.step-text p + p { margin-top: 0.6rem; }
+.step-aside pre { margin: 0; font-size: 0.86rem; }
+.step-aside > * + * { margin-top: 0.7rem; }
+
+.ui-path { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 0.45rem; font-size: 0.86rem; }
+.ui-path span { background: #08090c; border: 1px solid var(--border-soft); border-radius: 8px; padding: 0.28rem 0.6rem; color: var(--text-main); white-space: nowrap; }
+.ui-path i { color: var(--text-muted); font-style: normal; }
+
+.note { border-left: 3px solid #ffffff; background: rgba(255, 255, 255, 0.05); padding: 0.95rem 1.15rem; border-radius: 0 12px 12px 0; color: var(--text-dim); font-size: 0.94rem; margin-top: 1.4rem; }
+.note b { color: var(--text-main); }
+.note pre { margin-top: 0.7rem; font-size: 0.85rem; }
+
+/* ─── Patička ─────────────────────────────────────────────────────────────── */
+.site-footer { border-top: 1px solid var(--border-soft); padding: 2.5rem 0 3rem; color: var(--text-muted); font-size: 0.9rem; }
+.footer-inner { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+.footer-inner a { color: var(--text-dim); }
+.footer-inner a:hover { color: #ffffff; }
+
+/* ─── Responzivita ────────────────────────────────────────────────────────── */
+@media (max-width: 980px) {
+  .hero-grid { grid-template-columns: minmax(0, 1fr); }
+  .sim-grid { grid-template-columns: minmax(0, 1fr); }
+  .grid-3, .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .step-row { grid-template-columns: minmax(0, 1fr); gap: 0.9rem; }
+}
+@media (max-width: 640px) {
+  .header-inner { gap: 0.5rem; }
+  .brand { margin-right: auto; gap: 0.5rem; font-size: 0.98rem; }
+  .brand-icon { width: 34px; height: 34px; }
+  .brand-ver { font-size: 0.68rem; padding: 0.12rem 0.45rem; }
+  .menu-btn { display: inline-flex; order: 3; width: 38px; height: 38px; padding: 0 9px; }
+  .gh-text { display: none; }
+  .gh-link { width: 38px; height: 38px; padding: 0; justify-content: center; flex: none; }
+  .site-header nav {
+    display: none; position: absolute; top: 100%; left: 0; right: 0;
+    flex-direction: column; gap: 0; padding: 0.4rem 1rem 0.8rem;
+    background: #060608; border-bottom: 1px solid var(--border-soft);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.55);
+  }
+  .menu-open nav { display: flex; }
+  .site-header nav a { padding: 0.75rem 0.4rem; font-size: 1rem; border-bottom: 1px solid var(--border-soft); }
+  .site-header nav a:last-child { border-bottom: 0; }
+  section[id] { scroll-margin-top: 64px; }
+
+  .table-wrap { overflow-x: visible; }
+  .table-wrap table, .table-wrap tbody, .table-wrap tr, .table-wrap td { display: block; width: 100%; }
+  .table-wrap tr:has(th) { display: none; }
+  .table-wrap tr { padding: 0.75rem 1rem; border-bottom: 1px solid var(--border-soft); }
+  .table-wrap tr:last-child { border-bottom: 0; }
+  .table-wrap td { padding: 0; border: 0; }
+  .table-wrap td:first-child { white-space: normal; margin-bottom: 0.25rem; }
+  .table-wrap table:has(th:nth-child(3)) td + td { margin-top: 0.35rem; }
+  .table-wrap table:has(th:nth-child(3)) td + td::before {
+    content: attr(data-label) ": "; color: #ffffff; font-weight: 600; font-size: 0.82rem;
+  }
+
+  .card { padding: 1.1rem 1rem; }
+  pre { padding: 0.8rem 0.85rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .grid-3, .grid-2, .gallery, .dl-grid, .sim-sliders { grid-template-columns: minmax(0, 1fr); }
+  .hero-facts { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.6rem; }
+  .fact strong { font-size: 1.18rem; }
+  .lb-prev, .lb-next { top: auto; bottom: 1.2rem; transform: none; }
+  section { padding: 2rem 0; }
+  .hero { padding: 1.6rem 0 1.8rem; }
+  .section-head { margin-bottom: 1.35rem; }
+}
+@media (max-width: 380px) {
+  .brand { white-space: nowrap; }
+  .brand-ver { display: none; }
+  .gh-text { display: none; }
+  .gh-link { padding: 0.55rem; }
+}

@@ -1,0 +1,500 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WatchFace width="450" height="450" clipShape="CIRCLE">
+    <UserConfigurations>
+        <!-- 5 Unified Color Themes: everything around + weekday/year + seconds + 24h graph follows themeColor.0; main date (day.month.) & time stay pure white! -->
+        <ColorConfiguration id="themeColor" displayName="cfg_theme_name" defaultValue="4">
+            <ColorOption id="0" displayName="cfg_theme_green" colors="#ff22c55e #ff22c55e #ff86efac" />
+            <ColorOption id="1" displayName="cfg_theme_rose"  colors="#fff43f5e #fff43f5e #fffda4af" />
+            <ColorOption id="2" displayName="cfg_theme_cyan"  colors="#ff38bdf8 #ff38bdf8 #ffbae6fd" />
+            <ColorOption id="3" displayName="cfg_theme_amber" colors="#fff59e0b #fff59e0b #fffde68a" />
+            <ColorOption id="4" displayName="cfg_theme_mono"  colors="#ffffffff #ffffffff #ffffffff" />
+        </ColorConfiguration>
+
+        <ListConfiguration id="dateFormat" displayName="cfg_date_name" defaultValue="full_year">
+            <ListOption id="full_year"   displayName="cfg_date_full_year" />
+            <ListOption id="short_year"  displayName="cfg_date_short_year" />
+            <ListOption id="full_noyear" displayName="cfg_date_full_noyear" />
+        </ListConfiguration>
+
+        <BooleanConfiguration id="showSeconds" displayName="cfg_seconds_name" defaultValue="TRUE" />
+    </UserConfigurations>
+
+    <Scene backgroundColor="#FF000000">
+
+        <!-- ================================================================ -->
+        <!-- ACTIVE LAYER: FULL EDGE-TO-EDGE LAYOUT (NO DEAD BLACK RING!)     -->
+        <!-- ================================================================ -->
+        <Group name="activeDecor" x="0" y="0" width="450" height="450" alpha="255">
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+
+            <!-- CZECH DATE: themed lowercase weekday + PURE WHITE LARGER BOLD day & month + themed year -->
+            <ListConfiguration id="dateFormat">
+                <ListOption id="full_year">
+                    <Group name="dateFullYear" x="0" y="0" width="450" height="450">
+                        <PartText x="28" y="97" width="140" height="32" tintColor="[CONFIGURATION.themeColor.0]">
+                            <Text align="END">
+                                <Font family="SYNC_TO_DEVICE" size="22" weight="NORMAL" color="#FFE4E4E7">
+                                    <Template>%s<Parameter expression="[DAY_OF_WEEK] == 1 ? &quot;neděle&quot; : ([DAY_OF_WEEK] == 2 ? &quot;pondělí&quot; : ([DAY_OF_WEEK] == 3 ? &quot;úterý&quot; : ([DAY_OF_WEEK] == 4 ? &quot;středa&quot; : ([DAY_OF_WEEK] == 5 ? &quot;čtvrtek&quot; : ([DAY_OF_WEEK] == 6 ? &quot;pátek&quot; : &quot;sobota&quot;)))))" /></Template>
+                                </Font>
+                            </Text>
+                        </PartText>
+                        <PartText x="172" y="94" width="106" height="38">
+                            <Text align="CENTER">
+                                <Font family="SYNC_TO_DEVICE" size="30" weight="BOLD" color="#FFFFFFFF">
+                                    <Template>%d. %d.<Parameter expression="[DAY]" /><Parameter expression="[MONTH]" /></Template>
+                                </Font>
+                            </Text>
+                        </PartText>
+                        <PartText x="282" y="97" width="140" height="32" tintColor="[CONFIGURATION.themeColor.0]">
+                            <Text align="START">
+                                <Font family="SYNC_TO_DEVICE" size="22" weight="NORMAL" color="#FFE4E4E7">
+                                    <Template>%d<Parameter expression="[YEAR]" /></Template>
+                                </Font>
+                            </Text>
+                        </PartText>
+                    </Group>
+                </ListOption>
+                <ListOption id="short_year">
+                    <Group name="dateShortYear" x="0" y="0" width="450" height="450">
+                        <PartText x="28" y="97" width="140" height="32" tintColor="[CONFIGURATION.themeColor.0]">
+                            <Text align="END">
+                                <Font family="SYNC_TO_DEVICE" size="22" weight="NORMAL" color="#FFE4E4E7">
+                                    <Template>%s<Parameter expression="[DAY_OF_WEEK] == 1 ? &quot;ne&quot; : ([DAY_OF_WEEK] == 2 ? &quot;po&quot; : ([DAY_OF_WEEK] == 3 ? &quot;út&quot; : ([DAY_OF_WEEK] == 4 ? &quot;st&quot; : ([DAY_OF_WEEK] == 5 ? &quot;čt&quot; : ([DAY_OF_WEEK] == 6 ? &quot;pá&quot; : &quot;so&quot;)))))" /></Template>
+                                </Font>
+                            </Text>
+                        </PartText>
+                        <PartText x="172" y="94" width="106" height="38">
+                            <Text align="CENTER">
+                                <Font family="SYNC_TO_DEVICE" size="30" weight="BOLD" color="#FFFFFFFF">
+                                    <Template>%d. %d.<Parameter expression="[DAY]" /><Parameter expression="[MONTH]" /></Template>
+                                </Font>
+                            </Text>
+                        </PartText>
+                        <PartText x="282" y="97" width="140" height="32" tintColor="[CONFIGURATION.themeColor.0]">
+                            <Text align="START">
+                                <Font family="SYNC_TO_DEVICE" size="22" weight="NORMAL" color="#FFE4E4E7">
+                                    <Template>%d<Parameter expression="[YEAR]" /></Template>
+                                </Font>
+                            </Text>
+                        </PartText>
+                    </Group>
+                </ListOption>
+                <ListOption id="full_noyear">
+                    <Group name="dateFullNoYear" x="0" y="0" width="450" height="450">
+                        <PartText x="32" y="97" width="182" height="32" tintColor="[CONFIGURATION.themeColor.0]">
+                            <Text align="END">
+                                <Font family="SYNC_TO_DEVICE" size="23" weight="NORMAL" color="#FFE4E4E7">
+                                    <Template>%s<Parameter expression="[DAY_OF_WEEK] == 1 ? &quot;neděle&quot; : ([DAY_OF_WEEK] == 2 ? &quot;pondělí&quot; : ([DAY_OF_WEEK] == 3 ? &quot;úterý&quot; : ([DAY_OF_WEEK] == 4 ? &quot;středa&quot; : ([DAY_OF_WEEK] == 5 ? &quot;čtvrtek&quot; : ([DAY_OF_WEEK] == 6 ? &quot;pátek&quot; : &quot;sobota&quot;)))))" /></Template>
+                                </Font>
+                            </Text>
+                        </PartText>
+                        <PartText x="224" y="94" width="190" height="38">
+                            <Text align="START">
+                                <Font family="SYNC_TO_DEVICE" size="31" weight="BOLD" color="#FFFFFFFF">
+                                    <Template>%d. %d.<Parameter expression="[DAY]" /><Parameter expression="[MONTH]" /></Template>
+                                </Font>
+                            </Text>
+                        </PartText>
+                    </Group>
+                </ListOption>
+            </ListConfiguration>
+
+            <!-- HUGE BOLD 24H TIME (98px) + VERTICALLY CENTERED COLONS + 50%-HEIGHT SECONDS (49px) -->
+            <BooleanConfiguration id="showSeconds">
+                <BooleanOption id="TRUE">
+                    <Group name="clockWithSeconds" x="0" y="0" width="450" height="450">
+                        <PartText x="38" y="123" width="146" height="108">
+                            <Text align="END">
+                                <Font family="SYNC_TO_DEVICE" size="98" weight="BOLD" color="#FFFFFFFF">
+                                    <Template>%s<Parameter expression="[HOUR_0_23_Z]" /></Template>
+                                </Font>
+                            </Text>
+                        </PartText>
+                        <PartText x="184" y="115" width="24" height="108">
+                            <Text align="CENTER">
+                                <Font family="SYNC_TO_DEVICE" size="98" weight="BOLD" color="#FFFFFFFF">:</Font>
+                            </Text>
+                        </PartText>
+                        <PartText x="208" y="123" width="110" height="108">
+                            <Text align="START">
+                                <Font family="SYNC_TO_DEVICE" size="98" weight="BOLD" color="#FFFFFFFF">
+                                    <Template>%s<Parameter expression="[MINUTE_Z]" /></Template>
+                                </Font>
+                            </Text>
+                        </PartText>
+                        <PartText x="318" y="160" width="16" height="64" tintColor="[CONFIGURATION.themeColor.0]">
+                            <Text align="CENTER">
+                                <Font family="SYNC_TO_DEVICE" size="49" weight="BOLD" color="#FFFFFFFF">:</Font>
+                            </Text>
+                        </PartText>
+                        <PartText x="333" y="164" width="84" height="64" tintColor="[CONFIGURATION.themeColor.0]">
+                            <Text align="START">
+                                <Font family="SYNC_TO_DEVICE" size="49" weight="BOLD" color="#FFFFFFFF">
+                                    <Template>%s<Parameter expression="[SECOND_Z]" /></Template>
+                                </Font>
+                            </Text>
+                        </PartText>
+                    </Group>
+                </BooleanOption>
+                <BooleanOption id="FALSE">
+                    <Group name="clockNoSeconds" x="0" y="0" width="450" height="450">
+                        <PartText x="35" y="123" width="177" height="108">
+                            <Text align="END">
+                                <Font family="SYNC_TO_DEVICE" size="106" weight="BOLD" color="#FFFFFFFF">
+                                    <Template>%s<Parameter expression="[HOUR_0_23_Z]" /></Template>
+                                </Font>
+                            </Text>
+                        </PartText>
+                        <PartText x="212" y="114" width="26" height="108">
+                            <Text align="CENTER">
+                                <Font family="SYNC_TO_DEVICE" size="106" weight="BOLD" color="#FFFFFFFF">:</Font>
+                            </Text>
+                        </PartText>
+                        <PartText x="238" y="123" width="177" height="108">
+                            <Text align="START">
+                                <Font family="SYNC_TO_DEVICE" size="106" weight="BOLD" color="#FFFFFFFF">
+                                    <Template>%s<Parameter expression="[MINUTE_Z]" /></Template>
+                                </Font>
+                            </Text>
+                        </PartText>
+                    </Group>
+                </BooleanOption>
+            </BooleanConfiguration>
+        </Group>
+
+        <!-- ================================================================ -->
+        <!-- SLOT 1: TOP-LEFT EDGE ARC (ENLARGED: 23px BOLD, 28px ICON, 15px) -->
+        <!-- ================================================================ -->
+        <ComplicationSlot x="0" y="0" width="450" height="450" slotId="1"
+            displayName="slot_steps"
+            supportedTypes="RANGED_VALUE SHORT_TEXT EMPTY"
+            isCustomizable="TRUE">
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <BoundingArc centerX="225" centerY="225" width="450" height="450"
+                thickness="42" startAngle="275" endAngle="345" direction="CLOCKWISE" />
+            <DefaultProviderPolicy
+                defaultSystemProvider="STEP_COUNT"
+                defaultSystemProviderType="RANGED_VALUE" />
+
+            <Complication type="RANGED_VALUE">
+                <!-- Enlarged & tight: icon (282°) -> number (287°..307°) -> bar (311°..342°) -->
+                <PartImage x="8" y="168" width="28" height="28" angle="12" tintColor="[CONFIGURATION.themeColor.0]">
+                    <Image resource="ic_steps" />
+                </PartImage>
+                <PartText x="0" y="0" width="450" height="450" tintColor="[CONFIGURATION.themeColor.0]">
+                    <TextCircular centerX="225" centerY="225" width="416" height="416"
+                        startAngle="287" endAngle="307" direction="CLOCKWISE" align="CENTER">
+                        <Font family="SYNC_TO_DEVICE" size="23" weight="BOLD" color="#FFFFFFFF">
+                            <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
+                        </Font>
+                    </TextCircular>
+                </PartText>
+                <PartDraw x="0" y="0" width="450" height="450">
+                    <Arc centerX="225" centerY="225" width="416" height="416"
+                        startAngle="311" endAngle="342" direction="CLOCKWISE">
+                        <Stroke color="#FF22252A" thickness="15" cap="ROUND" />
+                    </Arc>
+                </PartDraw>
+                <PartDraw x="0" y="0" width="450" height="450" tintColor="[CONFIGURATION.themeColor.0]">
+                    <Arc centerX="225" centerY="225" width="416" height="416"
+                        startAngle="311" endAngle="311" direction="CLOCKWISE">
+                        <Transform target="endAngle"
+                            value="311 + 31 * clamp(([COMPLICATION.RANGED_VALUE_VALUE] - [COMPLICATION.RANGED_VALUE_MIN]) / clamp(([COMPLICATION.RANGED_VALUE_MAX] - [COMPLICATION.RANGED_VALUE_MIN]), 1, 999999), 0, 1)" />
+                        <Stroke color="#FFFFFFFF" thickness="15" cap="ROUND" />
+                    </Arc>
+                </PartDraw>
+            </Complication>
+
+            <Complication type="SHORT_TEXT">
+                <PartImage x="8" y="168" width="28" height="28" angle="12" tintColor="[CONFIGURATION.themeColor.0]">
+                    <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
+                </PartImage>
+                <PartText x="0" y="0" width="450" height="450" tintColor="[CONFIGURATION.themeColor.0]">
+                    <TextCircular centerX="225" centerY="225" width="416" height="416"
+                        startAngle="287" endAngle="342" direction="CLOCKWISE" align="START">
+                        <Font family="SYNC_TO_DEVICE" size="23" weight="BOLD" color="#FFFFFFFF">
+                            <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
+                        </Font>
+                    </TextCircular>
+                </PartText>
+            </Complication>
+        </ComplicationSlot>
+
+        <!-- ================================================================ -->
+        <!-- SLOT 2: TOP-RIGHT EDGE MIRROR ARC (ENLARGED, ZERO EXTRA GAP!)    -->
+        <!-- 12 o'clock (342°..18°) completely open for Samsung status icons! -->
+        <!-- ================================================================ -->
+        <ComplicationSlot x="0" y="0" width="450" height="450" slotId="2"
+            displayName="slot_battery"
+            supportedTypes="RANGED_VALUE SHORT_TEXT EMPTY"
+            isCustomizable="TRUE">
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <BoundingArc centerX="225" centerY="225" width="450" height="450"
+                thickness="42" startAngle="17" endAngle="85" direction="CLOCKWISE" />
+            <DefaultProviderPolicy
+                defaultSystemProvider="WATCH_BATTERY"
+                defaultSystemProviderType="RANGED_VALUE" />
+
+            <Complication type="RANGED_VALUE">
+                <!-- Enlarged & tight: segments (18°..54°) -> number (56°..73°) -> icon (78°) -->
+                <PartDraw x="0" y="0" width="450" height="450">
+                    <Arc centerX="225" centerY="225" width="416" height="416"
+                        startAngle="18" endAngle="54" direction="CLOCKWISE">
+                        <Stroke color="#FF272A30" thickness="16" cap="BUTT" />
+                    </Arc>
+                </PartDraw>
+                <PartDraw x="0" y="0" width="450" height="450" tintColor="[CONFIGURATION.themeColor.0]">
+                    <Arc centerX="225" centerY="225" width="416" height="416"
+                        startAngle="54" endAngle="54" direction="CLOCKWISE">
+                        <Transform target="startAngle"
+                            value="54 - 36 * clamp(([COMPLICATION.RANGED_VALUE_VALUE] - [COMPLICATION.RANGED_VALUE_MIN]) / clamp(([COMPLICATION.RANGED_VALUE_MAX] - [COMPLICATION.RANGED_VALUE_MIN]), 1, 999999), 0, 1)" />
+                        <Stroke color="#FFFFFFFF" thickness="16" cap="BUTT" />
+                    </Arc>
+                </PartDraw>
+                <!-- 10 pure-black radial dividers slicing 18°..54° cleanly into 11 crisp ticks -->
+                <PartDraw x="0" y="0" width="450" height="450">
+                    <Line startX="296" startY="43" endX="306" endY="18"><Stroke color="#FF000000" thickness="3.8" /></Line>
+                    <Line startX="306" startY="48" endX="317" endY="23"><Stroke color="#FF000000" thickness="3.8" /></Line>
+                    <Line startX="316" startY="53" endX="329" endY="29"><Stroke color="#FF000000" thickness="3.8" /></Line>
+                    <Line startX="326" startY="58" endX="340" endY="35"><Stroke color="#FF000000" thickness="3.8" /></Line>
+                    <Line startX="335" startY="64" endX="350" endY="42"><Stroke color="#FF000000" thickness="3.8" /></Line>
+                    <Line startX="344" startY="71" endX="361" endY="49"><Stroke color="#FF000000" thickness="3.8" /></Line>
+                    <Line startX="353" startY="78" endX="370" endY="57"><Stroke color="#FF000000" thickness="3.8" /></Line>
+                    <Line startX="361" startY="85" endX="380" endY="66"><Stroke color="#FF000000" thickness="3.8" /></Line>
+                    <Line startX="369" startY="93" endX="389" endY="75"><Stroke color="#FF000000" thickness="3.8" /></Line>
+                    <Line startX="376" startY="102" endX="397" endY="84"><Stroke color="#FF000000" thickness="3.8" /></Line>
+                </PartDraw>
+
+                <PartText x="0" y="0" width="450" height="450" tintColor="[CONFIGURATION.themeColor.0]">
+                    <TextCircular centerX="225" centerY="225" width="416" height="416"
+                        startAngle="56" endAngle="73" direction="CLOCKWISE" align="CENTER">
+                        <Font family="SYNC_TO_DEVICE" size="23" weight="BOLD" color="#FFFFFFFF">
+                            <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
+                        </Font>
+                    </TextCircular>
+                </PartText>
+
+                <PartImage x="414" y="168" width="28" height="28" angle="-12" tintColor="[CONFIGURATION.themeColor.0]">
+                    <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
+                </PartImage>
+            </Complication>
+
+            <Complication type="SHORT_TEXT">
+                <PartText x="0" y="0" width="450" height="450" tintColor="[CONFIGURATION.themeColor.0]">
+                    <TextCircular centerX="225" centerY="225" width="416" height="416"
+                        startAngle="18" endAngle="73" direction="CLOCKWISE" align="END">
+                        <Font family="SYNC_TO_DEVICE" size="23" weight="BOLD" color="#FFFFFFFF">
+                            <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
+                        </Font>
+                    </TextCircular>
+                </PartText>
+                <PartImage x="414" y="168" width="28" height="28" angle="-12" tintColor="[CONFIGURATION.themeColor.0]">
+                    <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
+                </PartImage>
+            </Complication>
+        </ComplicationSlot>
+
+        <!-- ================================================================ -->
+        <!-- SLOT 3: TOP-CENTER HEART RATE ONLY (ENLARGED 29px, CENTERED!)    -->
+        <!-- ================================================================ -->
+        <ComplicationSlot x="165" y="57" width="120" height="36" slotId="3"
+            displayName="slot_health_left"
+            supportedTypes="SHORT_TEXT RANGED_VALUE MONOCHROMATIC_IMAGE EMPTY"
+            isCustomizable="TRUE">
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <BoundingBox x="0" y="0" width="120" height="36" />
+            <DefaultProviderPolicy
+                defaultSystemProvider="EMPTY"
+                defaultSystemProviderType="EMPTY" />
+
+            <Complication type="SHORT_TEXT">
+                <PartImage x="25" y="4" width="28" height="28" tintColor="[CONFIGURATION.themeColor.0]">
+                    <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
+                </PartImage>
+                <PartText x="59" y="0" width="61" height="36" tintColor="[CONFIGURATION.themeColor.0]">
+                    <Text align="START" ellipsis="TRUE">
+                        <Font family="SYNC_TO_DEVICE" size="29" weight="BOLD" color="#FFFFFFFF">
+                            <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
+                        </Font>
+                    </Text>
+                </PartText>
+            </Complication>
+
+            <Complication type="RANGED_VALUE">
+                <PartImage x="25" y="4" width="28" height="28" tintColor="[CONFIGURATION.themeColor.0]">
+                    <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
+                </PartImage>
+                <PartText x="59" y="0" width="61" height="36" tintColor="[CONFIGURATION.themeColor.0]">
+                    <Text align="START" ellipsis="TRUE">
+                        <Font family="SYNC_TO_DEVICE" size="29" weight="BOLD" color="#FFFFFFFF">
+                            <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
+                        </Font>
+                    </Text>
+                </PartText>
+            </Complication>
+
+            <Complication type="MONOCHROMATIC_IMAGE">
+                <PartImage x="46" y="4" width="28" height="28" tintColor="[CONFIGURATION.themeColor.0]">
+                    <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
+                </PartImage>
+            </Complication>
+
+            <Complication type="EMPTY">
+                <PartImage x="25" y="4" width="28" height="28" tintColor="[CONFIGURATION.themeColor.0]">
+                    <Image resource="ic_heart" />
+                </PartImage>
+                <PartText x="59" y="0" width="61" height="36" tintColor="[CONFIGURATION.themeColor.0]">
+                    <Text align="START">
+                        <Font family="SYNC_TO_DEVICE" size="29" weight="BOLD" color="#FFFFFFFF">
+                            <Template>%d<Parameter expression="[HEART_RATE]" /></Template>
+                        </Font>
+                    </Text>
+                </PartText>
+            </Complication>
+        </ComplicationSlot>
+
+        <!-- ================================================================ -->
+        <!-- SLOT 4: BOTTOM-LEFT EDGE CURVED RIM (WEATHER ENLARGED 22.5px!)   -->
+        <!-- ================================================================ -->
+        <ComplicationSlot x="0" y="0" width="450" height="450" slotId="4"
+            displayName="slot_weather_rim"
+            supportedTypes="LONG_TEXT SHORT_TEXT EMPTY"
+            isCustomizable="TRUE">
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <BoundingArc centerX="225" centerY="225" width="450" height="450"
+                thickness="42" startAngle="185" endAngle="266" direction="CLOCKWISE" />
+            <DefaultProviderPolicy
+                primaryProvider="cz.stanislav.pocasigraf/cz.stanislav.pocasigraf.RimWeatherComplicationService"
+                primaryProviderType="LONG_TEXT"
+                defaultSystemProvider="DATE"
+                defaultSystemProviderType="SHORT_TEXT" />
+
+            <Complication type="LONG_TEXT">
+                <PartText x="0" y="0" width="450" height="450" tintColor="[CONFIGURATION.themeColor.0]">
+                    <TextCircular centerX="225" centerY="225" width="416" height="416"
+                        startAngle="266" endAngle="185" direction="COUNTER_CLOCKWISE" align="CENTER">
+                        <Font family="SYNC_TO_DEVICE" size="22.5" weight="BOLD" color="#FFFFFFFF">
+                            <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
+                        </Font>
+                    </TextCircular>
+                </PartText>
+            </Complication>
+
+            <Complication type="SHORT_TEXT">
+                <PartText x="0" y="0" width="450" height="450" tintColor="[CONFIGURATION.themeColor.0]">
+                    <TextCircular centerX="225" centerY="225" width="416" height="416"
+                        startAngle="266" endAngle="185" direction="COUNTER_CLOCKWISE" align="CENTER">
+                        <Font family="SYNC_TO_DEVICE" size="23" weight="BOLD" color="#FFFFFFFF">
+                            <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
+                        </Font>
+                    </TextCircular>
+                </PartText>
+            </Complication>
+        </ComplicationSlot>
+
+        <!-- ================================================================ -->
+        <!-- SLOT 5: BOTTOM-RIGHT EDGE CURVED RIM (SUN ONLY, ENLARGED 22.5px!)-->
+        <!-- ================================================================ -->
+        <ComplicationSlot x="0" y="0" width="450" height="450" slotId="5"
+            displayName="slot_astro_rim"
+            supportedTypes="LONG_TEXT SHORT_TEXT EMPTY"
+            isCustomizable="TRUE">
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <BoundingArc centerX="225" centerY="225" width="450" height="450"
+                thickness="42" startAngle="94" endAngle="175" direction="CLOCKWISE" />
+            <DefaultProviderPolicy
+                primaryProvider="cz.stanislav.pocasigraf/cz.stanislav.pocasigraf.AstroComplicationService"
+                primaryProviderType="LONG_TEXT"
+                defaultSystemProvider="SUNRISE_SUNSET"
+                defaultSystemProviderType="SHORT_TEXT" />
+
+            <Complication type="LONG_TEXT">
+                <PartText x="0" y="0" width="450" height="450" tintColor="[CONFIGURATION.themeColor.0]">
+                    <TextCircular centerX="225" centerY="225" width="416" height="416"
+                        startAngle="175" endAngle="94" direction="COUNTER_CLOCKWISE" align="CENTER">
+                        <Font family="SYNC_TO_DEVICE" size="22.5" weight="BOLD" color="#FFFFFFFF">
+                            <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
+                        </Font>
+                    </TextCircular>
+                </PartText>
+            </Complication>
+
+            <Complication type="SHORT_TEXT">
+                <PartText x="0" y="0" width="450" height="450" tintColor="[CONFIGURATION.themeColor.0]">
+                    <TextCircular centerX="225" centerY="225" width="416" height="416"
+                        startAngle="175" endAngle="94" direction="COUNTER_CLOCKWISE" align="CENTER">
+                        <Font family="SYNC_TO_DEVICE" size="23" weight="BOLD" color="#FFFFFFFF">
+                            <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
+                        </Font>
+                    </TextCircular>
+                </PartText>
+            </Complication>
+        </ComplicationSlot>
+
+        <!-- ================================================================ -->
+        <!-- SLOT 6: MASSIVE FULL-WIDTH LOWER 24H GRAPH (356 x 186!)          -->
+        <!-- ================================================================ -->
+        <ComplicationSlot x="47" y="214" width="356" height="186" slotId="6"
+            displayName="slot_graph"
+            supportedTypes="SMALL_IMAGE PHOTO_IMAGE EMPTY"
+            isCustomizable="TRUE">
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <BoundingRoundBox x="0" y="0" width="356" height="186" cornerRadius="62" />
+            <DefaultProviderPolicy
+                primaryProvider="cz.stanislav.pocasigraf/cz.stanislav.pocasigraf.WeatherGraphComplicationService"
+                primaryProviderType="SMALL_IMAGE"
+                defaultSystemProvider="EMPTY"
+                defaultSystemProviderType="EMPTY" />
+
+            <Complication type="SMALL_IMAGE">
+                <PartImage x="0" y="0" width="356" height="186" tintColor="[CONFIGURATION.themeColor.0]">
+                    <Image resource="[COMPLICATION.SMALL_IMAGE]" />
+                </PartImage>
+            </Complication>
+
+            <Complication type="PHOTO_IMAGE">
+                <PartImage x="0" y="0" width="356" height="186" tintColor="[CONFIGURATION.themeColor.0]">
+                    <Image resource="[COMPLICATION.PHOTO_IMAGE]" />
+                </PartImage>
+            </Complication>
+        </ComplicationSlot>
+
+        <!-- ================================================================ -->
+        <!-- CENTERED ALWAYS-ON DISPLAY (AOD / AMBIENT) LAYER                 -->
+        <!-- ================================================================ -->
+        <Group name="aodLayer" x="0" y="0" width="450" height="450" alpha="0">
+            <Variant mode="AMBIENT" target="alpha" value="255" />
+
+            <PartText x="35" y="132" width="380" height="36">
+                <Text align="CENTER">
+                    <Font family="SYNC_TO_DEVICE" size="21" weight="NORMAL" color="#FF71717A">
+                        <Template>%s <Parameter expression="[DAY_OF_WEEK] == 1 ? &quot;neděle&quot; : ([DAY_OF_WEEK] == 2 ? &quot;pondělí&quot; : ([DAY_OF_WEEK] == 3 ? &quot;úterý&quot; : ([DAY_OF_WEEK] == 4 ? &quot;středa&quot; : ([DAY_OF_WEEK] == 5 ? &quot;čtvrtek&quot; : ([DAY_OF_WEEK] == 6 ? &quot;pátek&quot; : &quot;sobota&quot;)))))" /></Template>
+                    </Font>
+                    <Font family="SYNC_TO_DEVICE" size="27" weight="NORMAL" color="#FFA1A1AA">
+                        <Template>%d. %d.<Parameter expression="[DAY]" /><Parameter expression="[MONTH]" /></Template>
+                    </Font>
+                    <Font family="SYNC_TO_DEVICE" size="21" weight="NORMAL" color="#FF71717A">
+                        <Template> %d<Parameter expression="[YEAR]" /></Template>
+                    </Font>
+                </Text>
+            </PartText>
+
+            <PartText x="35" y="170" width="380" height="110">
+                <Text align="CENTER">
+                    <Font family="SYNC_TO_DEVICE" size="102" weight="THIN" color="#FFD4D4D8">
+                        <Template>%s:%s<Parameter expression="[HOUR_0_23_Z]" /><Parameter expression="[MINUTE_Z]" /></Template>
+                    </Font>
+                </Text>
+            </PartText>
+
+            <PartText x="45" y="286" width="360" height="32">
+                <Text align="CENTER">
+                    <Font family="SYNC_TO_DEVICE" size="22" weight="NORMAL" color="#FF71717A">
+                        <Template>%d%% · %d kroků<Parameter expression="[BATTERY_PERCENT]" /><Parameter expression="[STEP_COUNT]" /></Template>
+                    </Font>
+                </Text>
+            </PartText>
+        </Group>
+
+    </Scene>
+</WatchFace>

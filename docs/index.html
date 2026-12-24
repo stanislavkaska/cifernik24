@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ciferník 24 — ciferník s 24h grafem počasí pro Samsung Galaxy Watch</title>
+  <meta name="description" content="Minimalistický digitální WFF v2 ciferník Ciferník 24 pro Samsung Galaxy Watch (Wear OS 5 & 6) s živým 24hodinovým grafem počasí z Open-Meteo, českým datem, tepem, kroky, baterií a východem/západem Slunce.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=6">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%23050507'/><circle cx='50' cy='50' r='36' fill='none' stroke='%23ffffff' stroke-width='6'/><text x='50' y='47' text-anchor='middle' dominant-baseline='central' fill='%23ffffff' font-family='sans-serif' font-weight='700' font-size='28'>24</text><path d='M26 70 Q40 60 52 68 T74 62' fill='none' stroke='%23a1a1aa' stroke-width='4' stroke-linecap='round'/></svg>">
+</head>
+<body>
+
+  <div class="bg-glow" aria-hidden="true">
+    <div class="glow-orb glow-1"></div>
+    <div class="glow-orb glow-2"></div>
+  </div>
+
+  <!-- ─── Hlavička ─────────────────────────────────────────────────────── -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#" class="brand">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M12 7v5l3 2"/>
+          </svg>
+        </span>
+        <span class="brand-name">Ciferník 24</span>
+        <span class="brand-ver">v2.3 · WFF v2</span>
+      </a>
+      <button class="menu-btn" id="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-nav">
+        <span></span><span></span><span></span>
+      </button>
+      <nav id="site-nav">
+        <a href="#simulator">Simulátor</a>
+        <a href="#funkce">Co umí</a>
+        <a href="#nahledy">Z hodinek</a>
+        <a href="#sloty">Komplikace</a>
+        <a href="#instalace">Instalace</a>
+        <a href="#sestaveni">Sestavení</a>
+      </nav>
+      <a class="gh-link" href="https://github.com/stanislavkaska/cifernik24" target="_blank" rel="noopener">
+        <svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+        <span class="gh-text">GitHub</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- ─── Hero ─────────────────────────────────────────────────────────── -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="eyebrow">Watch Face Format v2 · Wear OS 5 &amp; 6 · Galaxy Watch</div>
+        <h1>Přehledný ciferník s <em>24h grafem počasí</em> od kraje ke kraji.</h1>
+        <p class="lead">
+          <strong>Ciferník 24</strong> je vlastní digitální ciferník pro <strong>Samsung Galaxy Watch6 Classic</strong>
+          a <strong>Galaxy Watch8</strong>. Čistě černý AMOLED design bez zbytečných rámečků spojuje velké české datum,
+          24hodinový čas se sekundami, 6 přizpůsobitelných komplikací a živou předpověď teploty a srážek z Open-Meteo.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#simulator">Vyzkoušet v prohlížeči</a>
+          <a class="btn" href="#instalace">Stáhnout APK (v2.3)</a>
+          <a class="btn" href="#sloty">Komplikace</a>
+        </div>
+        <div class="hero-facts">
+          <div class="fact"><strong>6 slotů</strong><span>plně upravitelných v Galaxy Wearable</span></div>
+          <div class="fact"><strong>5 motivů</strong><span>přebarví i celý 24h graf počasí</span></div>
+          <div class="fact"><strong>WFF v2</strong><span>deklarativní, bez kódu na pozadí</span></div>
+        </div>
+      </div>
+
+      <div class="watch-stage">
+        <div class="watch-bezel">
+          <div class="watch-screen">
+            <a id="hero-watch-link" href="images/watch-white.png" data-lightbox="0" aria-label="Zvětšit snímek ciferníku">
+              <img id="hero-watch-img" src="images/watch-white.png" width="480" height="480" alt="Skutečný snímek Ciferníku 24 na Samsung Galaxy Watch6 Classic — motiv Čistě bílá">
+            </a>
+          </div>
+        </div>
+        <div class="hero-switcher" role="tablist" aria-label="Skutečné snímky z hodinek">
+          <button class="hero-swatch active" type="button" role="tab" aria-selected="true" data-lb="0" data-img="images/watch-white.png" data-caption="Reálný snímek z Galaxy Watch6 Classic — motiv Čistě bílá (monochrom). Klepnutím zvětšíš.">
+            <i style="background:#ffffff"></i> Bílá
+          </button>
+          <button class="hero-swatch" type="button" role="tab" aria-selected="false" data-lb="1" data-img="images/watch-green.png" data-caption="Reálný snímek z Galaxy Watch6 Classic — motiv Zelená (včetně 24h grafu). Klepnutím zvětšíš.">
+            <i style="background:#22c55e"></i> Zelená
+          </button>
+          <button class="hero-swatch" type="button" role="tab" aria-selected="false" data-lb="2" data-img="images/watch-dnd.png" data-caption="Reálný snímek s režimem Nerušit (12h) a přehrávačem hudby (6h) bez překryvů. Klepnutím zvětšíš.">
+            <i style="background:#a1a1aa"></i> Nerušit + Hudba
+          </button>
+        </div>
+        <p id="hero-caption" class="device-caption">Reálný snímek z Galaxy Watch6 Classic — motiv Čistě bílá (monochrom). Klepnutím zvětšíš.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Simulátor ────────────────────────────────────────────────────── -->
+  <section class="alt" id="simulator">
+    <div class="container">
+      <div class="section-head">
+        <div class="kicker">Simulátor</div>
+        <h2>Vyzkoušejte si Ciferník 24 v prohlížeči</h2>
+        <p>Plátno vykresluje přesné rozvržení z <code>watchface.xml</code> i 24h graf podle <code>WeatherGraphRenderer.kt</code> s aktuálním časem vašeho prohlížeče. Vyzkoušejte všech 5 barevných motivů, formáty data, scénáře srážek i úsporný Always-On Display.</p>
+      </div>
+
+      <div class="sim-grid">
+        <div class="watch-stage">
+          <div class="watch-bezel sim-bezel">
+            <div class="watch-screen">
+              <canvas id="sim-canvas" width="900" height="900" aria-label="Interaktivní simulátor Ciferníku 24"></canvas>
+            </div>
+          </div>
+          <p class="device-caption">Živý čas · WFF v2 geometrie 450 × 450 px · automatické přebarvení grafu</p>
+        </div>
+
+        <div class="sim-panel">
+          <div class="sim-group">
+            <div class="sim-group-title">Barevný motiv (Galaxy Wearable → Styl)</div>
+            <div class="theme-pills">
+              <button class="sim-pill active" type="button" data-sim-theme="mono"><i style="background:#ffffff"></i> Čistě bílá</button>
+              <button class="sim-pill" type="button" data-sim-theme="green"><i style="background:#22c55e"></i> Zelená</button>
+              <button class="sim-pill" type="button" data-sim-theme="cyan"><i style="background:#38bdf8"></i> Modrá</button>
+              <button class="sim-pill" type="button" data-sim-theme="rose"><i style="background:#f43f5e"></i> Malinová</button>
+              <button class="sim-pill" type="button" data-sim-theme="amber"><i style="background:#f59e0b"></i> Zlatá</button>
+            </div>
+          </div>
+
+          <div class="sim-group">
+            <div class="sim-group-title">Formát českého data</div>
+            <div class="theme-pills">
+              <button class="sim-pill active" type="button" data-sim-date="full_year">úterý 22. 12. 2026</button>
+              <button class="sim-pill" type="button" data-sim-date="short_year">út 22. 12. 2026</button>
+              <button class="sim-pill" type="button" data-sim-date="full_noyear">úterý 22. 12.</button>
+            </div>
+          </div>
+
+          <div class="sim-group">
+            <div class="sim-group-title">Scénář 24h předpovědi počasí</div>
+            <div class="theme-pills">
+              <button class="sim-pill active" type="button" data-sim-weather="dry">Bez srážek</button>
+              <button class="sim-pill" type="button" data-sim-weather="rain">Déšť</button>
+              <button class="sim-pill" type="button" data-sim-weather="snow">Sníh a mráz</button>
+              <button class="sim-pill" type="button" data-sim-weather="mixed">Déšť + sníh</button>
+            </div>
+          </div>
+
+          <div class="sim-group">
+            <div class="sim-group-title">Zobrazení a hodnoty</div>
+            <div class="sim-options">
+              <label><input type="checkbox" id="opt-seconds" checked> Zobrazit 50% sekundy (bez nich se čas zvětší a vycentruje)</label>
+              <label><input type="checkbox" id="opt-aod"> Režim Always-On Display (úsporný AOD)</label>
+              <label><input type="checkbox" id="opt-sys"> Zobrazit ikonu Nerušit (12h) a přehrávač hudby (6h)</label>
+            </div>
+            <div class="sim-sliders">
+              <div class="sim-slider">
+                <label for="rng-bat"><span>Baterie (11 dílků)</span><b id="val-bat">42 %</b></label>
+                <input type="range" id="rng-bat" min="0" max="100" value="42">
+              </div>
+              <div class="sim-slider">
+                <label for="rng-steps"><span>Kroky (cíl 10 000)</span><b id="val-steps">12 790</b></label>
+                <input type="range" id="rng-steps" min="0" max="15000" step="250" value="12790">
+              </div>
+            </div>
+          </div>
+
+          <ul class="sim-tips">
+            <li><b>Jednotné přebarvení:</b> motiv přebarví okraje, tep, den v týdnu, rok, sekundy i 24h graf, zatímco hlavní datum a čas zůstávají čistě bílé pro rychlou čitelnost.</li>
+            <li><b>Klepnutí na graf na hodinkách</b> otevře nastavení polohy (GPS nebo české město) a okamžité obnovení předpovědi.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Co umí ───────────────────────────────────────────────────────── -->
+  <section id="funkce">
+    <div class="container">
+      <div class="section-head">
+        <div class="kicker">Co umí</div>
+        <h2>Navrženo pro každodenní čitelnost na ruce</h2>
+        <p>Každý prvek od 12. do 6. hodiny byl odladěn přímo na displeji Galaxy Watch6 Classic tak, aby maximálně využil kulatou AMOLED plochu bez hluchých okrajů.</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <div class="card-head">
+            <div class="icon">📈</div>
+            <h3>Živý 24h graf počasí</h3>
+          </div>
+          <p>Hladká křivka teploty ve °C s podbarvením, oddělené sloupce deště a šrafovaného sněhu, čárkovaná čára mrazu 0 °C, označení půlnoci a český souhrn srážek z Open-Meteo bez nutnosti API klíče.</p>
+        </article>
+        <article class="card">
+          <div class="card-head">
+            <div class="icon">🎨</div>
+            <h3>5 sjednocených motivů</h3>
+          </div>
+          <p>Čistě bílá (monochrom), Zelená, Modrá, Malinová a Zlatá. Doprovodná služba vykresluje graf jako bílý alfa bitmap, takže ho WFF <code>tintColor</code> jedním klepnutím v Galaxy Wearable přebarví zároveň s celým ciferníkem.</p>
+        </article>
+        <article class="card">
+          <div class="card-head">
+            <div class="icon">🇨🇿</div>
+            <h3>Česká typografie</h3>
+          </div>
+          <p>Malý název dne v týdnu a rok vycentrované na střed výšky většího tučného data (<code>úterý 22. 12. 2026</code>), velký 24h čas a volitelné 50% sekundy se svisle vycentrovanými dvojtečkami.</p>
+        </article>
+        <article class="card">
+          <div class="card-head">
+            <div class="icon">☀️</div>
+            <h3>Offline Slunce i GPS poloha</h3>
+          </div>
+          <p>Východ a západ Slunce (<code>☼↑07:54 ↓16:08</code>) počítají Meeusovy rovnice přímo v hodinkách bez internetu. Počasí bere GPS polohu se zálohou na vybrané české město (výchozí Tábor) a 35minutovou cache.</p>
+        </article>
+        <article class="card">
+          <div class="card-head">
+            <div class="icon">🔕</div>
+            <h3>Místo pro systémové ikony</h3>
+          </div>
+          <p>Na 12. hodině je záměrná mezera (342°–18°) pro stavové ikony Samsungu (Nerušit, odpojení od telefonu) a na 6. hodině pro aktivní přehrávač hudby či běžící trénink — nic se nikdy nepřekrývá.</p>
+        </article>
+        <article class="card">
+          <div class="card-head">
+            <div class="icon">🔋</div>
+            <h3>Úsporný WFF v2 + AOD</h3>
+          </div>
+          <p>Ciferník je čistě deklarativní Watch Face Format v2 (<code>android:hasCode="false"</code>) vykreslovaný přímo systémem Wear OS. V režimu Always-On přepne na centrovaný tenký čas, datum, baterii a kroky.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Skutečné snímky z hodinek ────────────────────────────────────── -->
+  <section class="alt" id="nahledy">
+    <div class="container">
+      <div class="section-head">
+        <div class="kicker">Z hodinek</div>
+        <h2>Skutečné snímky z Galaxy Watch6 Classic</h2>
+        <p>Žádné rendery — přímé otisky obrazovky pořízené z hodinek přes ADB. Klepnutím na snímek se zvětší v lightboxu.</p>
+      </div>
+      <div class="gallery">
+        <figure class="shot">
+          <a href="images/watch-white.png" data-lightbox="0">
+            <img src="images/watch-white.png" width="480" height="480" alt="Ciferník 24 v bílém monochrom motivu" loading="lazy">
+          </a>
+          <figcaption>
+            <strong>Čistě bílá (monochrom)</strong>
+            <span>Maximální kontrast na AMOLED displeji bez barevných rušivých prvků.</span>
+          </figcaption>
+        </figure>
+        <figure class="shot">
+          <a href="images/watch-green.png" data-lightbox="1">
+            <img src="images/watch-green.png" width="480" height="480" alt="Ciferník 24 v zeleném motivu" loading="lazy">
+          </a>
+          <figcaption>
+            <strong>Barevný motiv (Zelená)</strong>
+            <span>Jednotné přebarvení všech okrajů, tepu, sekund i 24h grafu při bílém času a datu.</span>
+          </figcaption>
+        </figure>
+        <figure class="shot">
+          <a href="images/watch-dnd.png" data-lightbox="2">
+            <img src="images/watch-dnd.png" width="480" height="480" alt="Ciferník 24 se zapnutým režimem Nerušit a přehrávačem" loading="lazy">
+          </a>
+          <figcaption>
+            <strong>Režim Nerušit &amp; hudba</strong>
+            <span>Ověřeno se zapnutou ikonou Nerušit nahoře i přehrávačem dole současně — bez překryvů.</span>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Komplikace a přizpůsobení ────────────────────────────────────── -->
+  <section id="sloty">
+    <div class="container">
+      <div class="section-head">
+        <div class="kicker">Přizpůsobení</div>
+        <h2>6 slotů komplikací a nastavení v Galaxy Wearable</h2>
+        <p>Všechny prvky po obvodu i uprostřed jsou standardní sloty WFF v2 — libovolný z nich lze kdykoli v hodinkách nebo v telefonu přemapovat na jinou komplikaci.</p>
+      </div>
+
+      <div class="grid-2">
+        <div>
+          <h3>Sloty komplikací</h3>
+          <div class="table-wrap">
+            <table>
+              <tr><th>Pozice</th><th>Výchozí obsah</th></tr>
+              <tr><td data-label="Pozice">1. Horní levý okraj</td><td data-label="Výchozí obsah">Kroky — ikona, počet a plynulý oblouk průběhu (<code>RANGED_VALUE</code> / <code>SHORT_TEXT</code>)</td></tr>
+              <tr><td data-label="Pozice">2. Horní pravý okraj</td><td data-label="Výchozí obsah">Baterie — 11 dílků rostoucích vzhůru, procenta a ikona (<code>RANGED_VALUE</code> / <code>SHORT_TEXT</code>)</td></tr>
+              <tr><td data-label="Pozice">3. Horní střed</td><td data-label="Výchozí obsah">Tep srdce (živé měření senzoru), lze nahradit libovolnou zkratkou či hodnotou</td></tr>
+              <tr><td data-label="Pozice">4. Spodní levý okraj</td><td data-label="Výchozí obsah">Počasí dnes, pocitová teplota a zítřejší maximum (<code>RimWeatherComplicationService</code>)</td></tr>
+              <tr><td data-label="Pozice">5. Spodní pravý okraj</td><td data-label="Výchozí obsah">Východ a západ Slunce <code>☼↑HH:MM ↓HH:MM</code> (offline <code>AstroComplicationService</code>)</td></tr>
+              <tr><td data-label="Pozice">6. Spodní střed</td><td data-label="Výchozí obsah">24h graf teploty a srážek 356 × 186 px (<code>WeatherGraphComplicationService</code>)</td></tr>
+            </table>
+          </div>
+        </div>
+
+        <div>
+          <h3>Styl v Galaxy Wearable</h3>
+          <div class="table-wrap">
+            <table>
+              <tr><th>Volba</th><th>Možnosti</th></tr>
+              <tr><td data-label="Volba">Barevný motiv</td><td data-label="Možnosti">Čistě bílá (výchozí), Zelená, Modrá, Malinová, Zlatá</td></tr>
+              <tr><td data-label="Volba">Formát data</td><td data-label="Možnosti"><code>úterý 22. 12. 2026</code> · <code>út 22. 12. 2026</code> · <code>úterý 22. 12.</code></td></tr>
+              <tr><td data-label="Volba">Zobrazit sekundy</td><td data-label="Možnosti">Zapnuto (50% výška v barvě motivu) / Vypnuto (větší centrovaný čas)</td></tr>
+            </table>
+          </div>
+
+          <h3 class="table-gap">Doprovodná aplikace 24h Graf počasí</h3>
+          <div class="table-wrap">
+            <table>
+              <tr><th>Nastavení</th><th>Chování</th></tr>
+              <tr><td data-label="Nastavení">Poloha</td><td data-label="Chování">GPS automaticky, nebo pevné město: Tábor, Praha, České Budějovice, Brno, Plzeň, Ostrava</td></tr>
+              <tr><td data-label="Nastavení">Zdroj dat</td><td data-label="Chování">Open-Meteo API (zdarma, bez registrace), mezipaměť 35 minut, offline záloha</td></tr>
+              <tr><td data-label="Nastavení">Ruční obnova</td><td data-label="Chování">Klepnutí na graf nebo počasí na ciferníku otevře nastavení s tlačítkem <i>Aktualizovat hned</i></td></tr>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Stažení a instalace ──────────────────────────────────────────── -->
+  <section class="alt" id="instalace">
+    <div class="container">
+      <div class="section-head">
+        <div class="kicker">Instalace</div>
+        <h2>Stažení a nahrání do hodinek</h2>
+        <p>Pro plnou funkčnost se instalují dva podepsané balíčky — nejprve doprovodný poskytovatel 24h grafu počasí a potom samotný Ciferník 24. Kompatibilní s Galaxy Watch6 Classic (Wear OS 5/6) i Galaxy Watch8 (Wear OS 6).</p>
+      </div>
+
+      <div class="dl-grid">
+        <a class="dl-item" href="https://github.com/stanislavkaska/cifernik24/raw/main/hotove-apk/1-pocasi-graf.apk">
+          <div>
+            <strong>1-pocasi-graf.apk</strong>
+            <span>Doprovodná služba — 24h graf, počasí na okraji a východ/západ Slunce</span>
+          </div>
+          <span class="dl-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg></span>
+        </a>
+        <a class="dl-item" href="https://github.com/stanislavkaska/cifernik24/raw/main/hotove-apk/2-cifernik-24.apk">
+          <div>
+            <strong>2-cifernik-24.apk</strong>
+            <span>Ciferník 24 — čistý Watch Face Format v2 (bez kódu na pozadí)</span>
+          </div>
+          <span class="dl-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg></span>
+        </a>
+        <a class="dl-item" href="https://github.com/stanislavkaska/cifernik24/raw/main/hotove-apk/nahrat-do-hodinek.ps1">
+          <div>
+            <strong>nahrat-do-hodinek.ps1</strong>
+            <span>Interaktivní PowerShell skript pro snadné spárování a nahrání přes ADB</span>
+          </div>
+          <span class="dl-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg></span>
+        </a>
+        <a class="dl-item" href="https://github.com/stanislavkaska/cifernik24/raw/main/hotove-apk/NAVOD-INSTALACE.txt">
+          <div>
+            <strong>NAVOD-INSTALACE.txt</strong>
+            <span>Stručný textový návod pro nahrání z PC i přímo z telefonu</span>
+          </div>
+          <span class="dl-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg></span>
+        </a>
+      </div>
+
+      <div class="steps">
+        <article class="card step-row">
+          <div class="step-text">
+            <h3><span class="num">1</span> Vývojářský režim na hodinkách</h3>
+            <p>Hodinky a počítač musí být na stejné Wi-Fi síti. Pokud vývojářský režim ještě nemáte zapnutý, sedmkrát rychle klepněte na položku <i>Verze softwaru</i>.</p>
+            <p>Poté v <i>Možnostech pro vývojáře</i> zapněte <b>Ladění ADB</b> a <b>Bezdrátové ladění</b>.</p>
+          </div>
+          <div class="step-aside">
+            <div class="ui-path"><span>Nastavení</span><i>→</i><span>O hodinkách</span><i>→</i><span>Informace o softwaru</span><i>→</i><span>Verze softwaru (7×)</span></div>
+            <div class="ui-path"><span>Nastavení</span><i>→</i><span>Možnosti pro vývojáře</span><i>→</i><span>Ladění ADB</span><i>→</i><span>Bezdrátové ladění</span></div>
+          </div>
+        </article>
+
+        <article class="card step-row">
+          <div class="step-text">
+            <h3><span class="num">2</span> Spárování a nahrání obou APK</h3>
+            <p>Spusťte připravený skript <code>nahrat-do-hodinek.bat</code> (nebo <code>nahrat-do-hodinek.ps1</code>), který vás provede spárováním i nahráním. Případně zadejte čtyři příkazy ručně přes <code>adb</code>.</p>
+            <p>Po dokončení na hodinkách <b>Bezdrátové ladění</b> i <b>Ladění ADB</b> zase vypněte, aby zbytečně nevybíjely baterii.</p>
+          </div>
+          <div class="step-aside">
+<pre><code data-lang="ps"># při prvním připojení spárovat (IP:PORT a 6místný kód z hodinek)
+adb pair 192.168.1.50:37123 123456
+
+# připojení a instalace obou balíčků ve správném pořadí
+adb connect 192.168.1.50:41234
+adb install -r 1-pocasi-graf.apk
+adb install -r 2-cifernik-24.apk</code></pre>
+          </div>
+        </article>
+
+        <article class="card step-row">
+          <div class="step-text">
+            <h3><span class="num">3</span> Výběr ciferníku a povolení polohy</h3>
+            <p>Podržte prst na displeji hodinek (nebo otevřete <i>Galaxy Wearable → Ciferníky → Stažené</i>) a vyberte <b>Ciferník 24</b>.</p>
+            <p>Klepněte na spodní graf (nebo spusťte aplikaci <i>24h Graf počasí</i>), povolte polohu GPS nebo zvolte pevné město a klepněte na <i>Aktualizovat hned</i>.</p>
+          </div>
+          <div class="step-aside">
+            <div class="ui-path"><span>Galaxy Wearable</span><i>→</i><span>Ciferníky</span><i>→</i><span>Stažené</span><i>→</i><span>Ciferník 24</span></div>
+            <div class="ui-path"><span>Ciferník 24</span><i>→</i><span>Přizpůsobit</span><i>→</i><span>Styl / Komplikace</span></div>
+          </div>
+        </article>
+      </div>
+
+      <div class="note">
+        <b>Instalace bez počítače přímo z telefonu:</b> zkopírujte oba soubory <code>.apk</code> do telefonu a nahrajte je do hodinek aplikací <i>Wear Installer 2</i> nebo <i>Bugjaeger</i> z Google Play (nejprve <code>1-pocasi-graf.apk</code>, potom <code>2-cifernik-24.apk</code>).
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Sestavení a řešení potíží ────────────────────────────────────── -->
+  <section id="sestaveni">
+    <div class="container">
+      <div class="section-head">
+        <div class="kicker">Zdrojový kód &amp; potíže</div>
+        <h2>Sestavení projektu a časté dotazy</h2>
+        <p>Projekt má dva Gradle moduly: deklarativní <code>watchface</code> (<code>cz.stanislav.cifernik</code>) a Kotlin aplikaci <code>weather-provider</code> (<code>cz.stanislav.pocasigraf</code>). K překladu stačí JDK 17 a Android SDK 35.</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Překlad ze zdrojových kódů</h3>
+          <p style="margin-bottom:0.85rem;">V kořeni repozitáře vytvořte <code>local.properties</code> s cestou <code>sdk.dir=...</code> a spusťte validaci i sestavení:</p>
+<pre><code data-lang="ps"># validace WFF v2 schématu
+java -jar wff-validator.jar 2 `
+  watchface/src/main/res/raw/watchface.xml
+
+# sestavení obou modulů
+gradle :weather-provider:assembleRelease `
+       :watchface:assembleRelease</code></pre>
+          <p class="table-note">Před finálním <code>zipalign</code> a <code>apksigner sign</code> je nutné z <code>watchface-release.apk</code> odstranit prázdný <code>classes.dex</code>, protože WFF v2 ciferník deklaruje <code>android:hasCode="false"</code>.</p>
+        </div>
+
+        <div>
+          <div class="table-wrap">
+            <table>
+              <tr><th>Situace</th><th>Řešení</th></tr>
+              <tr><td data-label="Situace">Graf ukazuje „Klepněte pro načtení“</td><td data-label="Řešení">Hodinky ještě nestáhly předpověď. Klepněte na graf a zvolte <i>Aktualizovat hned</i> (případně vyberte pevné město).</td></tr>
+              <tr><td data-label="Situace">Graf se na ciferníku nezobrazil</td><td data-label="Řešení">Ujistěte se, že je nainstalovaný <code>1-pocasi-graf.apk</code>, a v <i>Galaxy Wearable → Komplikace</i> zkontrolujte slot 6 (<i>24h Graf počasí</i>).</td></tr>
+              <tr><td data-label="Situace">ADB se nepřipojí</td><td data-label="Řešení">Zkontrolujte, že PC i hodinky jsou na stejné Wi-Fi a že opisujete horní port z obrazovky <i>Bezdrátové ladění</i> (párovací port je jiný).</td></tr>
+              <tr><td data-label="Situace">Po instalaci klesá baterie rychleji</td><td data-label="Řešení">V <i>Možnostech pro vývojáře</i> na hodinkách opět vypněte <i>Bezdrátové ladění</i> a <i>Ladění ADB</i>.</td></tr>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Patička ──────────────────────────────────────────────────────── -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>Ciferník 24 · neoficiální WFF v2 ciferník pro Samsung Galaxy Watch (není spojen se Samsung ani Google) · <a href="https://github.com/stanislavkaska/cifernik24" target="_blank" rel="noopener">GitHub</a></div>
+      <div>Počasí z <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (CC BY 4.0) · licence <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.cs" target="_blank" rel="noopener">CC BY-NC-ND 4.0</a> · <a href="https://www.zkusmo.cz" target="_blank" rel="noopener">zkusmo.cz</a></div>
+    </div>
+  </footer>
+
+  <!-- Lightbox pro snímky z hodinek -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Zvětšený snímek ciferníku" hidden>
+    <button class="lb-btn lb-prev" type="button" aria-label="Předchozí">‹</button>
+    <figure>
+      <img src="" alt="">
+      <figcaption><span class="lb-caption"></span><small>Esc zavře · šipky listují · klepnutí mimo obrázek zavře</small></figcaption>
+    </figure>
+    <button class="lb-btn lb-next" type="button" aria-label="Další">›</button>
+    <button class="lb-btn lb-close" type="button" aria-label="Zavřít">×</button>
+  </div>
+
+  <script src="simulator.js?v=3"></script>
+  <script src="gallery.js"></script>
+  <script src="highlight.js"></script>
+  <script src="mobile.js"></script>
+</body>
+</html>

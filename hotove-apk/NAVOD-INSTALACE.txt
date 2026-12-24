@@ -1,0 +1,45 @@
+====================================================================
+  CIFERNÍK 24 + 24H GRAF POČASÍ (Samsung Galaxy Watch)
+  Kompatibilní s Galaxy Watch6 Classic (Wear OS 5/6) i Watch8 (Wear OS 6)
+====================================================================
+
+SOUBORY V TÉTO SLOŽCE:
+  1) 1-pocasi-graf.apk     - doprovodná služba (24h graf, počasí dnes/pocitová/zítra, Slunce)
+  2) 2-cifernik-24.apk     - samotný Ciferník 24 (čistý Watch Face Format v2)
+  3) nahrat-do-hodinek.bat - jednoduchý instalátor přes Wi-Fi z PC (spouští nahrat-do-hodinek.ps1)
+
+--------------------------------------------------------------------
+POSTUP A: NEJJEDNODUŠŠÍ NAHRÁNÍ PŘES WI-FI Z PC
+--------------------------------------------------------------------
+1. Hodinky a PC musí být na stejné Wi-Fi síti.
+2. Na hodinkách zapněte Vývojářský režim (stačí jednou):
+   Nastavení -> O hodinkách -> Informace o softwaru ->
+   7x rychle klepněte na "Verze softwaru" (objeví se "Režim vývojáře zapnut").
+3. Na hodinkách jděte do:
+   Nastavení -> Možnosti pro vývojáře -> Ladění ADB (ZAP) -> Bezdrátové ladění (ZAP).
+4. Na PC dvakrát klikněte na soubor:  nahrat-do-hodinek.bat
+   - Při prvním připojení zvolte "a", na hodinkách klepněte na "Spárovat nové zařízení"
+     a opište IP:PORT a 6místný kód.
+   - Poté opište horní "IP adresa a port" z obrazovky Bezdrátové ladění.
+   - Skript automaticky nainstaluje oba balíčky ve správném pořadí.
+5. Po instalaci na hodinkách "Bezdrátové ladění" i "Ladění ADB" zase vypněte (šetří baterii).
+
+--------------------------------------------------------------------
+POSTUP B: NAHRÁNÍ PŘÍMO Z MOBILU (bez PC)
+--------------------------------------------------------------------
+Zkopírujte oba soubory (.apk) do telefonu a nainstalujte je do hodinek
+přes bezplatnou aplikaci z Google Play: "Wear Installer 2" nebo "Bugjaeger".
+(Vždy nainstalujte nejprve 1-pocasi-graf.apk a potom 2-cifernik-24.apk.)
+
+--------------------------------------------------------------------
+NASTAVENÍ PO INSTALACI
+--------------------------------------------------------------------
+1. Na hodinkách (nebo v telefonu v aplikaci Galaxy Wearable -> Ciferníky -> Stažené)
+   vyberte "Ciferník 24".
+2. V aplikaci Galaxy Wearable klepněte na "Přizpůsobit":
+   - Záložka "Styl": vyberte barvu (Čistě bílá monochrom, Zelená, Modrá, Malinová, Zlatá),
+     formát českého data a zobrazení sekund. Barva grafu se přizpůsobí automaticky.
+   - Záložka "Komplikace": všech 6 pozic můžete kdykoli libovolně měnit.
+3. Na hodinkách otevřete aplikaci "24h Graf počasí" (nebo klepněte na graf na ciferníku):
+   - Povolte polohu (GPS), nebo vyberte pevné město (výchozí: Tábor).
+   - Klepněte na "Aktualizovat hned".

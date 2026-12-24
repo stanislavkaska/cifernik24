@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="watch_face_name">Ciferník 24</string>
+
+    <string name="cfg_theme_name">Barevný motiv</string>
+    <string name="cfg_theme_green">Zelená</string>
+    <string name="cfg_theme_rose">Malinová</string>
+    <string name="cfg_theme_cyan">Modrá</string>
+    <string name="cfg_theme_amber">Zlatá</string>
+    <string name="cfg_theme_mono">Čistě bílá (monochrom)</string>
+
+    <string name="cfg_date_name">Formát data</string>
+    <string name="cfg_date_full_year">úterý 22. 12. 2026</string>
+    <string name="cfg_date_short_year">út 22. 12. 2026</string>
+    <string name="cfg_date_full_noyear">úterý 22. 12.</string>
+
+    <string name="cfg_seconds_name">Zobrazit sekundy</string>
+
+    <string name="slot_steps">Horní vlevo (Kroky)</string>
+    <string name="slot_battery">Horní vpravo (Baterie)</string>
+    <string name="slot_health_left">Střed nahoře (Tep)</string>
+    <string name="slot_weather_rim">Spodní vlevo (Počasí)</string>
+    <string name="slot_astro_rim">Spodní vpravo (Slunce)</string>
+    <string name="slot_graph">Spodní střed (24h Graf počasí)</string>
+</resources>
